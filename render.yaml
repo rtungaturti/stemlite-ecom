@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: stemlite-ecom
+    runtime: python
+    region: singapore
+    plan: free
+    buildCommand: |
+      pip install -r requirements.txt &&
+      cd frontend &&
+      npm ci --legacy-peer-deps &&
+      npm run build
+    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: DB_PATH
+        value: ./stemlite_ecom.db
+      - key: STATIC_DIR
+        value: ./frontend/dist
+      - key: SECRET_KEY
+        generateValue: true
+      - key: PYTHON_VERSION
+        value: "3.11.9"
